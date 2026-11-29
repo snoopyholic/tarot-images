@@ -392,12 +392,13 @@
         <h2 class="h2">자주 묻는 질문</h2>
         <details><summary>리포트는 언제 받을 수 있나요?</summary><p>결제가 확인되면 바로 작성이 시작돼요. 보통 몇 분 안에, 늦어도 48시간 안에 입력하신 이메일로 도착해요. 메일이 보이지 않으면 스팸함도 확인해주세요.</p></details>
         <details><summary>리포트는 얼마나 길고 자세한가요?</summary><p>기본 타로 리딩만으로도 약 5,000자 이상(A4 약 3장)이에요. 별자리를 더하면 약 7,000자 이상, 사주까지 더하면 약 10,000자 이상으로 작성돼요. 카드 10장을 한 장씩 풀어 쓴 뒤, 네 개의 챕터로 이어서 지금의 고민 전체를 하나의 이야기로 정리해드려요.</p></details>
-        <details><summary>리딩은 누가 작성하나요?</summary><p>잉크의위로가 설계한 해석 기준과 문체에 따라 AI(Anthropic Claude)를 활용해 작성해요. 입력하신 고민에 맞춰 한 분 한 분 새로 쓰여요.</p></details>
+        <details><summary>리딩은 누가 작성하나요?</summary><p>잉크의위로가 25년 동안 타로를 읽어온 경험으로 설계한 해석 기준과 문체에 따라 AI를 활용해 작성해요. 입력하신 고민에 맞춰 한 분 한 분 새로 쓰여요.</p></details>
+        <details><summary>심리 상담도 받을 수 있나요?</summary><p>잉크의위로는 타로 리딩 서비스라 심리 상담이나 치료는 제공하지 않아요. 리포트는 자동으로 작성·발송되어 사람이 직접 답장을 드리지는 않아요. 마음이 많이 힘드시다면 가까운 정신건강복지센터나 자살예방상담전화 109(24시간)에 도움을 요청해주세요.</p></details>
         <details><summary>태어난 시간을 몰라도 되나요?</summary><p>네, 몰라도 리딩을 받을 수 있어요. 시간을 알면 상승궁과 사주 해석이 더 정확해져요.</p></details>
         <details><summary>환불은 어떻게 되나요?</summary><p>리포트 발송 전에는 전액 환불돼요. 발송이 시작된 뒤에는 디지털 콘텐츠 특성상 환불이 어렵고, 48시간이 지나도 받지 못하셨다면 전액 환불해드려요. <a href="terms.html#refund" target="_blank">환불정책 보기</a></p></details>
       </section>
 
-      <div class="ai-note">모든 리딩은 잉크의위로가 설계한 해석 기준에 따라 AI(Anthropic Claude)를 활용해 작성되어 이메일로 발송됩니다.</div>
+      <div class="ai-note">모든 리딩은 잉크의위로가 설계한 해석 기준에 따라 AI를 활용해 작성되어 이메일로 발송됩니다.</div>
       <div class="cta" id="cta">
         <button class="btn1" onclick="goStep(2)"><span id="cta-label">선택한 리딩으로 계속하기</span></button>
       </div>
@@ -522,6 +523,7 @@
         <label class="ci"><input type="checkbox" class="ag" id="ag-privacy" onchange="syncAgree()"><div class="cb"></div><span class="cl"><span class="req">[필수]</span>개인정보 수집·이용 동의<a href="terms.html#privacy" target="_blank">보기</a></span></label>
         <label class="ci"><input type="checkbox" class="ag" id="ag-overseas" onchange="syncAgree()"><div class="cb"></div><span class="cl"><span class="req">[필수]</span>개인정보 국외 이전 동의 (Anthropic·Google, 미국)<a href="terms.html#overseas" target="_blank">보기</a></span></label>
         <label class="ci"><input type="checkbox" class="ag" id="ag-digital" onchange="syncAgree()"><div class="cb"></div><span class="cl"><span class="req">[필수]</span>리포트가 결제 직후 작성·발송되며, 발송이 시작된 뒤에는 디지털 콘텐츠 특성상 청약철회(환불)가 제한됨을 확인합니다</span></label>
+        <label class="ci"><input type="checkbox" class="ag" id="ag-ai" onchange="syncAgree()"><div class="cb"></div><span class="cl"><span class="req">[필수]</span>이 리딩은 잉크의 위로가 직접 설계한 해석 기준에 따라 AI가 작성하는 타로 리딩이며, 사람이 직접 쓰는 답장이나 심리 상담·치료가 아님을 확인합니다</span></label>
         <label class="ci"><input type="checkbox" class="ag" id="ag-age" onchange="syncAgree()"><div class="cb"></div><span class="cl"><span class="req">[필수]</span>만 14세 이상입니다</span></label>
         <div class="fh" id="agh" style="color:var(--err)"></div>
       </div>
