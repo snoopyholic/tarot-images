@@ -201,6 +201,8 @@
       width: 100%; background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px; padding: 13px 14px;
       color: var(--ink); font-size: 15px; font-family: var(--sans); outline: none; transition: border-color .2s, box-shadow .2s; -webkit-appearance: none; appearance: none;
     }
+    .bday { display: flex; gap: 6px; }
+    .bday select { flex: 1; min-width: 0; }
     select { background-image: linear-gradient(45deg, transparent 50%, #958ca2 50%), linear-gradient(135deg, #958ca2 50%, transparent 50%); background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
     input::placeholder, textarea::placeholder { color: #b6aec0; }
     input:focus, select:focus, textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(47,36,82,.1); }
@@ -438,7 +440,12 @@
       <div class="fr">
         <div class="fs">
           <label class="fl">생년월일 <span>*</span></label>
-          <input type="date" id="fb" min="1900-01-01">
+          <div class="bday">
+            <select id="fby" onchange="syncBirth()" aria-label="태어난 해"><option value="">년</option></select>
+            <select id="fbm" onchange="syncBirth()" aria-label="태어난 달"><option value="">월</option></select>
+            <select id="fbd" onchange="syncBirth()" aria-label="태어난 날"><option value="">일</option></select>
+          </div>
+          <input type="hidden" id="fb">
           <div class="fh">✦ 양력 기준으로 입력해주세요. 음력이라면 양력으로 변환 후 입력해주세요.</div>
         </div>
         <div class="fs">
@@ -628,13 +635,41 @@ function newYearTier() {
   prods[4] = { lbl: NEWYEAR.lbl, amt: tier.amt, newyear: true };
 })();
 
+function setupBirth() {
+  var y = document.getElementById('fby'), m = document.getElementById('fbm');
+  var now = new Date().getFullYear();
+  for (var yy = now; yy >= 1900; yy--) {
+    var o = document.createElement('option'); o.value = String(yy); o.textContent = yy + '년'; y.appendChild(o);
+  }
+  for (var mm = 1; mm <= 12; mm++) {
+    var om = document.createElement('option'); om.value = String(mm); om.textContent = mm + '월'; m.appendChild(om);
+  }
+  fillDays();
+}
+function fillDays() {
+  var y = +document.getElementById('fby').value || 2000;
+  var m = +document.getElementById('fbm').value || 1;
+  var d = document.getElementById('fbd'), keep = d.value;
+  var n = new Date(y, m, 0).getDate();
+  d.length = 1;
+  for (var dd = 1; dd <= n; dd++) {
+    var o = document.createElement('option'); o.value = String(dd); o.textContent = dd + '일'; d.appendChild(o);
+  }
+  if (keep && +keep <= n) d.value = keep;
+}
+function syncBirth() {
+  fillDays();
+  var y = document.getElementById('fby').value, m = document.getElementById('fbm').value, d = document.getElementById('fbd').value;
+  document.getElementById('fb').value = (y && m && d) ? y + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0') : '';
+}
+
 function todayStr() {
   var d = new Date();
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
 
 window.addEventListener('DOMContentLoaded', function() {
-  document.getElementById('fb').max = todayStr();
+  setupBirth();
   if (prods[4]) {
     var tier = newYearTier();
     document.getElementById('c4').hidden = false;
