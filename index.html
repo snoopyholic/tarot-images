@@ -632,6 +632,7 @@
           <option value="남성">남성</option>
           <option value="밝히고 싶지 않음">밝히고 싶지 않음</option>
         </select>
+        <div class="fh" id="fg-daeun" hidden>✦ 대운은 태어날 때 성별에 따라 흐르는 방향이 달라져요. '밝히고 싶지 않음'을 고르시면 대운 풀이만 빠지고, 나머지는 그대로 보내드려요.</div>
       </div>
       <div class="grp">고민 이야기</div>
       <div class="fs">
@@ -982,6 +983,7 @@ function selProd(n, noScroll) {
   for (var k in prods) document.getElementById('c'+k).classList.remove('sel');
   document.getElementById('c'+n).classList.add('sel');
   setFormMode(!!prods[n].newyear);
+  document.getElementById('fg-daeun').hidden = !(prods[n].newyear || n === 3);
   var ico = document.querySelector('#c'+n+' .pc-ico');
   ico.classList.remove('pop'); void ico.offsetWidth; ico.classList.add('pop');
   sel = n;
